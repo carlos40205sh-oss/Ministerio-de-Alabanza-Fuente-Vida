@@ -419,7 +419,20 @@ h1,h2,.hero-name,.sec-title,.stat-num,.sec-label{font-family:'Fraunces',Georgia,
 .chat-form input{flex:1;width:auto!important;border-radius:99px!important;padding:12px 16px!important}
 .chat-form button{border:none;background:var(--gold);color:#fff;font-weight:800;border-radius:99px;padding:0 20px;cursor:pointer;font-family:inherit}
 .chat-note{font-size:11px;color:var(--muted);margin-top:8px;text-align:center}
-@media(max-width:600px){.chat-list{height:calc(100vh - 380px)}}
+.chat-rows{display:flex;flex-direction:column;gap:10px}
+.chat-row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px;cursor:pointer;width:100%;text-align:left;font-family:inherit;color:var(--text)}
+.chat-row:active{transform:scale(.98)}
+.cr-ico{width:46px;height:46px;border-radius:50%;background:#1F5C4A18;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.cr-mid{flex:1;min-width:0}
+.cr-name{font-size:15px;font-weight:800}
+.cr-prev{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cr-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+.cr-time{font-size:10px;color:var(--muted)}
+.cr-n{background:var(--gold);color:#fff;border-radius:99px;font-size:11px;font-weight:800;min-width:20px;text-align:center;padding:2px 6px}
+.chat-head{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+.chat-head button{border:1px solid var(--border);background:var(--card);color:var(--text);width:38px;height:38px;border-radius:50%;font-size:24px;line-height:1;cursor:pointer;padding:0 0 3px}
+#chat-title{font-family:'Fraunces',Georgia,serif;font-size:22px;font-weight:700}
+@media(max-width:600px){.chat-list{height:calc(100vh - 330px)}}
 </style>
 </head>
 <body>
@@ -816,11 +829,16 @@ h1,h2,.hero-name,.sec-title,.stat-num,.sec-label{font-family:'Fraunces',Georgia,
 
 <!-- ANUNCIOS -->
 <div id="sec-chat" class="section content">
-  <h2 class="chat-h">Chat</h2>
-  <div id="chat-rooms" class="chat-rooms"></div>
-  <div id="chat-list" class="chat-list"></div>
-  <form id="chat-form" class="chat-form"><input id="chat-input" maxlength="500" autocomplete="off" placeholder="Escribí un mensaje…"><button type="submit">Enviar</button></form>
-  <div class="chat-note">Los mensajes los puede ver todo el equipo de la sala.</div>
+  <div id="chat-listview">
+    <h2 class="chat-h">Chat</h2>
+    <div id="chat-rooms" class="chat-rows"></div>
+    <div class="chat-note">Los mensajes los puede ver todo el equipo de la sala.</div>
+  </div>
+  <div id="chat-roomview" style="display:none">
+    <div class="chat-head"><button id="chat-back" type="button" aria-label="Volver">‹</button><div id="chat-title"></div></div>
+    <div id="chat-list" class="chat-list"></div>
+    <form id="chat-form" class="chat-form"><input id="chat-input" maxlength="500" autocomplete="off" placeholder="Escribí un mensaje…"><button type="submit">Enviar</button></form>
+  </div>
 </div>
 <div id="sec-anuncios" class="section content">
   <div class="row" style="justify-content:space-between;margin-bottom:14px">
@@ -862,7 +880,8 @@ h1,h2,.hero-name,.sec-title,.stat-num,.sec-label{font-family:'Fraunces',Georgia,
 <nav class="nav">
   <button class="nav-btn active" data-tab="inicio"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg></span><span class="label">Inicio</span><div class="dot"></div></button>
   <button class="nav-btn" data-tab="calendario"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span><span class="label">Calendario</span></button>
-  <button class="nav-btn" data-tab="eventos"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><span class="label">Eventos</span></button>
+  <button class="nav-btn" data-tab="chat"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span class="label">Chat</span></button>
+  
   <button class="nav-btn" data-tab="canciones"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span><span class="label">Canciones</span></button>
   <button class="nav-btn" id="btn-nav-mas"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ico-fill" cx="5.5" cy="12" r="1.7"/><circle class="ico-fill" cx="12" cy="12" r="1.7"/><circle class="ico-fill" cx="18.5" cy="12" r="1.7"/></svg></span><span class="label">Más</span></button>
 </nav>
@@ -874,7 +893,7 @@ h1,h2,.hero-name,.sec-title,.stat-num,.sec-label{font-family:'Fraunces',Georgia,
     <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px">General</div>
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px">
       <div class="mas-item" data-tab="ayuno"><span style="font-size:22px">🙏</span><span style="font-size:10px;font-weight:600;color:var(--muted);text-align:center">Ayuno</span></div>
-      <div class="mas-item" data-tab="chat"><span style="font-size:22px">💬</span><span style="font-size:10px;font-weight:600;color:var(--muted);text-align:center">Chat</span></div>
+      <div class="mas-item" data-tab="eventos"><span style="font-size:22px">📋</span><span style="font-size:10px;font-weight:600;color:var(--muted);text-align:center">Eventos</span></div>
       <div class="mas-item" data-tab="anuncios"><span style="font-size:22px">📢</span><span style="font-size:10px;font-weight:600;color:var(--muted);text-align:center">Anuncios</span></div>
     </div>
     <div id="mas-admin-section" style="display:none">
@@ -3813,7 +3832,7 @@ const chatMyRooms=()=>{
 const chatUnread=r=>(chatData[r]||[]).filter(x=>x.ts>chatLastRead(r)&&x.uid!==CU.key).length;
 function chatBadges(){
   const total=chatMyRooms().reduce((a,r)=>a+chatUnread(r.id),0);
-  document.querySelectorAll('[data-tab="chat"], #btn-nav-mas').forEach(el=>{
+  document.querySelectorAll('[data-tab="chat"]').forEach(el=>{
     let b=el.querySelector('.chat-badge');
     if(!b){ b=document.createElement('span'); b.className='chat-badge'+(el.id==='btn-nav-mas'?' dot':''); el.appendChild(b); }
     if(el.id==='btn-nav-mas'){ b.textContent=''; }
@@ -3833,24 +3852,39 @@ window.ensureChat=function(){
     const q=query(collection(db,'chats',r.id,'mensajes'),orderBy('ts','desc'),limit(60));
     chatUnsubs.push(onSnapshot(q,snap=>{
       chatData[r.id]=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.ts-b.ts);
-      if(chatIsOpen()&&r.id===chatCur){ renderChat(); chatMarkRead(); }
+      if(chatIsOpen()&&chatView==='room'&&r.id===chatCur){ renderChat(); chatMarkRead(); } else if(chatIsOpen()) renderChatRooms();
       chatBadges();
     },err=>console.warn('chat',r.id,err.code)));
   });
 };
 function chatMarkRead(){
+  if(chatView!=='room'){ chatBadges(); return; }
   const arr=chatData[chatCur]||[];
   if(arr.length) chatSetRead(chatCur,Math.max(arr[arr.length-1].ts,chatLastRead(chatCur)));
   chatBadges(); renderChatRooms();
+}
+let chatView='list';
+function showChatView(v){
+  chatView=v;
+  $('chat-listview').style.display=v==='list'?'':'none';
+  $('chat-roomview').style.display=v==='room'?'':'none';
 }
 function renderChatRooms(){
   const box=$('chat-rooms'); if(!box) return;
   box.innerHTML='';
   chatMyRooms().forEach(r=>{
-    const b=document.createElement('button'); b.type='button'; b.className='chat-room'+(r.id===chatCur?' on':'');
-    const n=r.id===chatCur?0:chatUnread(r.id);
-    b.innerHTML=r.icon+' '+r.label+(n?'<span class="cr-n">'+n+'</span>':'');
-    b.addEventListener('click',()=>{ chatCur=r.id; renderChat(true); chatMarkRead(); });
+    const arr=chatData[r.id]||[]; const last=arr[arr.length-1];
+    const n=chatUnread(r.id);
+    const b=document.createElement('button'); b.type='button'; b.className='chat-row';
+    const prev=last?((last.uid===CU.key?'Vos':(last.nombre||last.uid))+': '+String(last.texto||'')):'Sin mensajes todavía';
+    const tm=last?new Date(last.ts).toLocaleTimeString('es-CR',{hour:'numeric',minute:'2-digit'}):'';
+    b.innerHTML='<div class="cr-ico">'+r.icon+'</div><div class="cr-mid"><div class="cr-name">'+chEsc(r.label)+'</div><div class="cr-prev">'+chEsc(prev)+'</div></div><div class="cr-side"><span class="cr-time">'+chEsc(tm)+'</span>'+(n?'<span class="cr-n">'+n+'</span>':'')+'</div>';
+    b.addEventListener('click',()=>{
+      chatCur=r.id; showChatView('room');
+      $('chat-title').textContent=r.icon+' '+r.label;
+      history.pushState({tab:'chat',view:'list',chatRoom:1},'',location.pathname);
+      renderChat(true); chatMarkRead(); $('chat-input').focus();
+    });
     box.appendChild(b);
   });
 }
@@ -3865,6 +3899,7 @@ function chatLinkify(el,text){
 }
 function renderChat(forceBottom){
   renderChatRooms();
+  if(chatView!=='room') return;
   const list=$('chat-list'); if(!list) return;
   const nearBottom=list.scrollHeight-list.scrollTop-list.clientHeight<80;
   list.innerHTML='';
@@ -3892,8 +3927,9 @@ function renderChat(forceBottom){
 window.openChatTab=function(){
   window.ensureChat();
   if(!chatMyRooms().some(r=>r.id===chatCur)) chatCur='general';
-  renderChat(true); chatMarkRead();
+  showChatView('list'); renderChatRooms(); chatBadges();
 };
+$('chat-back').addEventListener('click',()=>history.back());
 $('chat-form').addEventListener('submit',async e=>{
   e.preventDefault();
   const inp=$('chat-input'); const t=inp.value.trim();
