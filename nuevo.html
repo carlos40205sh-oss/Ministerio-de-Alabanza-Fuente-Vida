@@ -419,6 +419,17 @@ h1,h2,.hero-name,.sec-title,.stat-num,.sec-label{font-family:'Fraunces',Georgia,
 .chat-form input{flex:1;width:auto!important;border-radius:99px!important;padding:12px 16px!important}
 .chat-form button{border:none;background:var(--gold);color:#fff;font-weight:800;border-radius:99px;padding:0 20px;cursor:pointer;font-family:inherit}
 .chat-note{font-size:11px;color:var(--muted);margin-top:8px;text-align:center}
+.chat-quote{border-left:3px solid var(--gold);background:rgba(0,0,0,.06);border-radius:8px;padding:4px 8px;margin-bottom:5px;font-size:12px;cursor:pointer}
+.chat-msg.mine .chat-quote{border-left-color:#fff;background:rgba(255,255,255,.18)}
+.chat-quote b{display:block;font-size:11px}
+.chat-quote span{display:block;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-msg.flash{animation:chflash 1.2s}
+@keyframes chflash{0%,60%{box-shadow:0 0 0 3px var(--gold)}100%{box-shadow:none}}
+.chat-seen{cursor:pointer}
+.chat-rep{border:none;background:none;cursor:pointer;font-size:13px;padding:0;opacity:.8;color:inherit}
+.chat-replybar{display:flex;align-items:center;gap:8px;margin-top:10px;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:12px;padding:8px 10px}
+.chat-replybar .rb-txt{flex:1;min-width:0;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-replybar button{border:none;background:none;color:var(--muted);font-size:16px;cursor:pointer}
 .chat-rows{display:flex;flex-direction:column;gap:10px}
 .chat-row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px;cursor:pointer;width:100%;text-align:left;font-family:inherit;color:var(--text)}
 .chat-row:active{transform:scale(.98)}
@@ -837,6 +848,7 @@ h1,h2,.hero-name,.sec-title,.stat-num,.sec-label{font-family:'Fraunces',Georgia,
   <div id="chat-roomview" style="display:none">
     <div class="chat-head"><button id="chat-back" type="button" aria-label="Volver">‹</button><div id="chat-title"></div></div>
     <div id="chat-list" class="chat-list"></div>
+    <div id="chat-replybar" class="chat-replybar" style="display:none"><div class="rb-txt"></div><button type="button" id="chat-reply-x" aria-label="Cancelar">✕</button></div>
     <form id="chat-form" class="chat-form"><input id="chat-input" maxlength="500" autocomplete="off" placeholder="Escribí un mensaje…"><button type="submit">Enviar</button></form>
   </div>
 </div>
@@ -3859,13 +3871,39 @@ window.ensureChat=function(){
 };
 function chatMarkRead(){
   if(chatView!=='room'){ chatBadges(); return; }
+  chatWriteRead();
   const arr=chatData[chatCur]||[];
   if(arr.length) chatSetRead(chatCur,Math.max(arr[arr.length-1].ts,chatLastRead(chatCur)));
   chatBadges(); renderChatRooms();
 }
-let chatView='list';
+let chatView='list', chatReply=null, chatLect={}, chatLectUnsub=null, chatLectWritten={};
+function chatListenLect(room){
+  if(chatLectUnsub){ chatLectUnsub(); chatLectUnsub=null; }
+  chatLect={};
+  try{
+    chatLectUnsub=onSnapshot(collection(db,'chats',room,'lecturas'),snap=>{
+      chatLect={}; snap.docs.forEach(d=>{ chatLect[d.id]={uid:d.id,...d.data()}; });
+      if(chatIsOpen()&&chatView==='room') renderChat();
+    },err=>console.warn('lecturas',err.code));
+  }catch(e){}
+}
+function chatWriteRead(){
+  const arr=chatData[chatCur]||[]; if(!arr.length||!CU) return;
+  const ts=arr[arr.length-1].ts;
+  if(chatLectWritten[chatCur]===ts) return;
+  chatLectWritten[chatCur]=ts;
+  setDoc(doc(db,'chats',chatCur,'lecturas',CU.key),{nombre:CU.nombre,ts}).catch(e=>console.warn('lectura',e.code));
+}
+function chatSetReply(m){
+  chatReply=m?{id:m.id,nombre:m.nombre||m.uid,texto:String(m.texto||'').slice(0,80)}:null;
+  const bar=$('chat-replybar'); if(!bar) return;
+  bar.style.display=chatReply?'flex':'none';
+  if(chatReply){ bar.querySelector('.rb-txt').textContent='↩ '+chatReply.nombre+': '+chatReply.texto; $('chat-input').focus(); }
+}
+let chatView2=0;
 function showChatView(v){
   chatView=v;
+  if(v==='list'){ if(chatLectUnsub){ chatLectUnsub(); chatLectUnsub=null; } chatSetReply(null); }
   $('chat-listview').style.display=v==='list'?'':'none';
   $('chat-roomview').style.display=v==='room'?'':'none';
 }
@@ -3880,7 +3918,7 @@ function renderChatRooms(){
     const tm=last?new Date(last.ts).toLocaleTimeString('es-CR',{hour:'numeric',minute:'2-digit'}):'';
     b.innerHTML='<div class="cr-ico">'+r.icon+'</div><div class="cr-mid"><div class="cr-name">'+chEsc(r.label)+'</div><div class="cr-prev">'+chEsc(prev)+'</div></div><div class="cr-side"><span class="cr-time">'+chEsc(tm)+'</span>'+(n?'<span class="cr-n">'+n+'</span>':'')+'</div>';
     b.addEventListener('click',()=>{
-      chatCur=r.id; showChatView('room');
+      chatCur=r.id; showChatView('room'); chatListenLect(r.id);
       $('chat-title').textContent=r.icon+' '+r.label;
       history.pushState({tab:'chat',view:'list',chatRoom:1},'',location.pathname);
       renderChat(true); chatMarkRead(); $('chat-input').focus();
@@ -3914,9 +3952,21 @@ function renderChat(forceBottom){
     const mine=m.uid===CU.key;
     const w=document.createElement('div'); w.className='chat-msg'+(mine?' mine':'');
     if(!mine){ const who=document.createElement('div'); who.className='chat-who'; who.textContent=m.nombre||m.uid; w.appendChild(who); }
+    w.dataset.id=m.id;
+    if(m.reply){ const q=document.createElement('div'); q.className='chat-quote'; const qb=document.createElement('b'); qb.textContent=m.reply.nombre||''; const qs=document.createElement('span'); qs.textContent=m.reply.texto||''; q.appendChild(qb); q.appendChild(qs);
+      q.addEventListener('click',()=>{ const el=list.querySelector('[data-id="'+m.reply.id+'"]'); if(el){ el.scrollIntoView({block:'center',behavior:'smooth'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } else toast('El mensaje original ya no está'); });
+      w.appendChild(q); }
     const t=document.createElement('div'); t.className='chat-txt'; chatLinkify(t,String(m.texto||'')); w.appendChild(t);
     const f=document.createElement('div'); f.className='chat-foot';
     const tm=document.createElement('span'); tm.textContent=d.toLocaleTimeString('es-CR',{hour:'numeric',minute:'2-digit'}); f.appendChild(tm);
+    if(mine){
+      const vistos=Object.values(chatLect).filter(l=>l.uid!==CU.key&&l.ts>=m.ts).map(l=>l.nombre||l.uid);
+      const sv=document.createElement('span'); sv.className='chat-seen'; sv.textContent=vistos.length?'✓✓ '+vistos.length:'✓';
+      sv.title=vistos.length?'Visto por: '+vistos.join(', '):'Enviado';
+      sv.addEventListener('click',()=>toast(vistos.length?'Visto por: '+vistos.join(', '):'Todavía nadie lo ha visto'));
+      f.insertBefore(sv,tm.nextSibling);
+    }
+    const rp=document.createElement('button'); rp.type='button'; rp.className='chat-rep'; rp.textContent='↩'; rp.title='Responder'; rp.addEventListener('click',()=>chatSetReply(m)); f.appendChild(rp);
     if(mine||CU.admin){ const x=document.createElement('button'); x.className='chat-del'; x.type='button'; x.textContent='🗑'; x.title='Borrar';
       x.addEventListener('click',async()=>{ if(confirm('¿Borrar este mensaje?')){ try{ await deleteDoc(doc(db,'chats',chatCur,'mensajes',m.id)); }catch(e){ toast('No se pudo borrar'); } } });
       f.appendChild(x); }
@@ -3930,12 +3980,13 @@ window.openChatTab=function(){
   showChatView('list'); renderChatRooms(); chatBadges();
 };
 $('chat-back').addEventListener('click',()=>history.back());
+$('chat-reply-x').addEventListener('click',()=>chatSetReply(null));
 $('chat-form').addEventListener('submit',async e=>{
   e.preventDefault();
   const inp=$('chat-input'); const t=inp.value.trim();
   if(!t||!CU) return;
   inp.value='';
-  try{ await addDoc(collection(db,'chats',chatCur,'mensajes'),{uid:CU.key,nombre:CU.nombre,texto:t.slice(0,500),ts:Date.now()}); }
+  try{ await addDoc(collection(db,'chats',chatCur,'mensajes'),Object.assign({uid:CU.key,nombre:CU.nombre,texto:t.slice(0,500),ts:Date.now()},chatReply?{reply:chatReply}:{})); chatSetReply(null); }
   catch(err){ inp.value=t; toast('No se pudo enviar el mensaje'); }
 });
 
