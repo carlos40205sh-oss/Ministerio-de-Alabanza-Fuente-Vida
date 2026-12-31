@@ -407,7 +407,7 @@ h1,h2,.hero-name,.sec-title,.stat-num,.sec-label{font-family:'Fraunces',Georgia,
 .chat-room .cr-n{display:inline-block;margin-left:6px;background:var(--gold);color:#fff;border-radius:99px;font-size:10px;padding:1px 6px}
 .chat-list{background:var(--bg);border:1px solid var(--border);border-radius:18px;padding:12px;height:calc(100vh - 360px);min-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
 .chat-day{align-self:center;font-size:10px;font-weight:700;color:var(--muted);background:var(--card);border:1px solid var(--border);padding:2px 10px;border-radius:99px;margin:6px 0}
-.chat-msg{max-width:82%;align-self:flex-start;background:var(--card);border:1px solid var(--border);border-radius:16px 16px 16px 4px;padding:8px 12px}
+.chat-msg{touch-action:pan-y;max-width:82%;align-self:flex-start;background:var(--card);border:1px solid var(--border);border-radius:16px 16px 16px 4px;padding:8px 12px}
 .chat-msg.mine{align-self:flex-end;background:var(--accent);color:#fff;border-color:var(--accent);border-radius:16px 16px 4px 16px}
 .chat-who{font-size:11px;font-weight:800;color:var(--gold);margin-bottom:2px}
 .chat-txt{font-size:14px;line-height:1.35;word-break:break-word;white-space:pre-wrap}
@@ -3953,6 +3953,16 @@ function renderChat(forceBottom){
     const w=document.createElement('div'); w.className='chat-msg'+(mine?' mine':'');
     if(!mine){ const who=document.createElement('div'); who.className='chat-who'; who.textContent=m.nombre||m.uid; w.appendChild(who); }
     w.dataset.id=m.id;
+    { let sx=0,sy=0,dx=0,on=false,fired=false;
+      w.addEventListener('touchstart',e=>{ const t=e.touches[0]; sx=t.clientX; sy=t.clientY; dx=0; on=true; fired=false; w.style.transition='none'; },{passive:true});
+      w.addEventListener('touchmove',e=>{ if(!on) return; const t=e.touches[0]; const ddx=t.clientX-sx, ddy=t.clientY-sy;
+        if(Math.abs(ddy)>Math.abs(ddx)+8 && dx===0){ on=false; w.style.transform=''; return; }
+        dx=Math.max(0,Math.min(ddx,90)); w.style.transform='translateX('+dx+'px)';
+        if(dx>=60 && !fired){ fired=true; if(navigator.vibrate) try{navigator.vibrate(12);}catch(_){} } },{passive:true});
+      const end=()=>{ if(!on&&dx===0){ w.style.transform=''; return; } on=false; w.style.transition='transform .2s'; w.style.transform='';
+        if(dx>=60){ chatSetReply(m); } dx=0; };
+      w.addEventListener('touchend',end); w.addEventListener('touchcancel',()=>{ on=false; dx=0; w.style.transition='transform .2s'; w.style.transform=''; });
+    }
     if(m.reply){ const q=document.createElement('div'); q.className='chat-quote'; const qb=document.createElement('b'); qb.textContent=m.reply.nombre||''; const qs=document.createElement('span'); qs.textContent=m.reply.texto||''; q.appendChild(qb); q.appendChild(qs);
       q.addEventListener('click',()=>{ const el=list.querySelector('[data-id="'+m.reply.id+'"]'); if(el){ el.scrollIntoView({block:'center',behavior:'smooth'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } else toast('El mensaje original ya no está'); });
       w.appendChild(q); }
