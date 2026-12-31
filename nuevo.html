@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
-<meta name="theme-color" content="#F5EEE1"/>
+<meta name="theme-color" content="#F4F3FA"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="Ministerio"/>
@@ -16,12 +16,12 @@
 *{box-sizing:border-box;margin:0;padding:0;}
 :root{
   --bg:#0B0B12;--surface:var(--surface);--card:var(--card);--border:var(--border);
-  --gold:#D9663A;--gold-dim:#9E3F1C;--accent:#2F7D5B;
+  --gold:#E8C96A;--gold-dim:#A8922E;--accent:#7B6FD4;
   --text:#F5F3F0;--muted:#8C88A0;--danger:#E06C75;--success:#7EC8A0;--warn:#F0A500;
 }
 body.light-theme{
   --bg:#F5F5F5;--surface:#FFFFFF;--card:#FFFFFF;--border:#E0E0E0;
-  --gold:#9E3F1C;--gold-dim:#9E3F1C;--accent:#1F5C4A;
+  --gold:#A8922E;--gold-dim:#A8922E;--accent:#5A4FB0;
   --text:#1A1A1A;--muted:#666666;--danger:#E06C75;--success:#2E9E6A;--warn:#F0A500;
 }
 body{background:var(--bg);color:var(--text);font-family:'Segoe UI',sans-serif;max-width:480px;margin:0 auto;padding-bottom:80px;min-height:100vh;}
@@ -38,7 +38,7 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',sans-serif;ma
   /* Sidebar nav items */
   .sidebar-btn{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:12px;font-size:15px;font-weight:600;color:var(--muted);background:transparent;border:none;cursor:pointer;font-family:inherit;width:100%;text-align:left;transition:all .15s;}
   .sidebar-btn:hover{background:var(--card);color:var(--text);}
-  .sidebar-btn.active{background:linear-gradient(135deg,#2F7D5B22,#17473822);color:var(--accent);border:1px solid #2F7D5B33;}
+  .sidebar-btn.active{background:linear-gradient(135deg,#7B6FD422,#4A3F9F22);color:var(--accent);border:1px solid #7B6FD433;}
   .sidebar-btn .icon{font-size:30px !important;width:36px;text-align:center;flex-shrink:0;}
   #desktop-sidebar{width:220px !important;}
   #app-wrapper{margin-left:220px !important;}
@@ -54,10 +54,10 @@ input,select{background:var(--bg);border:1px solid var(--border);border-radius:8
 input::placeholder{color:var(--muted);}
 .btn{border:none;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:600;font-size:14px;padding:9px 18px;transition:opacity .15s;}
 .btn:active{opacity:.8;}
-.btn-primary{background:linear-gradient(135deg,#D9663A 0%,#B8481F 100%);color:#1A1408;box-shadow:0 6px 16px -6px #D9663A55;}
+.btn-primary{background:linear-gradient(135deg,#E8C96A 0%,#D4AE4A 100%);color:#1A1408;box-shadow:0 6px 16px -6px #E8C96A55;}
 .btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border);}
 .btn-danger{background:#E06C7522;color:var(--danger);border:1px solid #E06C7544;}
-.btn-accent{background:linear-gradient(135deg,#2F7D5B 0%,#1F5C4A 100%);color:#fff;}
+.btn-accent{background:linear-gradient(135deg,#7B6FD4 0%,#5A4FB0 100%);color:#fff;}
 .btn-sm{font-size:12px;padding:5px 12px;}
 .btn-full{width:100%;}
 .row{display:flex;gap:8px;align-items:center;}
@@ -73,9 +73,9 @@ input::placeholder{color:var(--muted);}
 .section{display:none;}
 .section.active{display:block;}
 .tag{cursor:pointer;padding:4px 10px;border-radius:8px;font-size:12px;border:1px solid var(--border);color:var(--muted);display:inline-block;margin:3px;}
-.tag.sel-gold{border-color:var(--gold);background:#D9663A22;color:var(--gold);}
-.tag.sel-accent{border-color:var(--accent);background:#2F7D5B22;color:var(--accent);}
-.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#5FB08F);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.tag.sel-gold{border-color:var(--gold);background:#E8C96A22;color:var(--gold);}
+.tag.sel-accent{border-color:var(--accent);background:#7B6FD422;color:var(--accent);}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#9590E0);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
 /* MODO SERVICIO */
 #modo-servicio{display:none;position:fixed;inset:0;background:var(--bg);z-index:800;flex-direction:column;overflow-y:auto;}
 .ms-header{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;}
@@ -85,7 +85,7 @@ input::placeholder{color:var(--muted);}
 .ms-icono-big{font-size:56px;margin-bottom:12px;}
 .ms-cancion-big{font-size:26px;font-weight:800;color:var(--gold);margin-bottom:4px;line-height:1.2;}
 .ms-artista-big{font-size:13px;color:var(--muted);margin-bottom:14px;}
-.ms-tono-big{background:#D9663A22;color:var(--gold);border:1px solid #D9663A44;border-radius:99px;padding:6px 20px;font-size:15px;font-weight:700;margin-bottom:20px;display:inline-block;}
+.ms-tono-big{background:#E8C96A22;color:var(--gold);border:1px solid #E8C96A44;border-radius:99px;padding:6px 20px;font-size:15px;font-weight:700;margin-bottom:20px;display:inline-block;}
 .ms-estructura-big{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:24px;}
 .ms-parte-big{background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:8px 14px;text-align:center;min-width:65px;}
 .ms-parte-big.ms-done{border-color:var(--accent);opacity:0.5;}
@@ -104,14 +104,14 @@ input::placeholder{color:var(--muted);}
 .letra-tool-btn:active{background:var(--accent);color:#fff;}
 .mas-item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;background:var(--card);border-radius:14px;cursor:pointer;border:1px solid var(--border);}
 .mas-item:active{opacity:.7;}
-.mas-item.mas-admin{border-color:#2F7D5B33;background:#2F7D5B11;}
+.mas-item.mas-admin{border-color:#7B6FD433;background:#7B6FD411;}
 .search-input{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:inherit;font-size:13px;padding:9px 30px 9px 12px;outline:none;}
 .search-input:focus{border-color:var(--accent);}
 .search-icon{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px;pointer-events:none;}
 .search-dropdown{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-top:4px;max-height:200px;overflow-y:auto;}
 .search-dd-item{display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:pointer;border-bottom:1px solid var(--border);font-size:13px;}
 .search-dd-item:last-child{border-bottom:none;}
-.search-dd-item:hover{background:#2F7D5B22;}
+.search-dd-item:hover{background:#7B6FD422;}
 .search-dd-empty{color:var(--muted);font-size:12px;text-align:center;padding:12px;}
 #login-screen{position:fixed;inset:0;background:var(--bg);z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;}
 .login-box{width:100%;max-width:360px;}
@@ -120,7 +120,7 @@ input::placeholder{color:var(--muted);}
 .cal-dn{text-align:center;font-size:10px;color:var(--muted);font-weight:700;padding:3px 0;text-transform:uppercase;letter-spacing:.4px;}
 .cal-day{min-height:40px;border-radius:10px;padding:4px;cursor:pointer;transition:transform .1s;}
 .cal-day.has-ev{background:linear-gradient(135deg,var(--card) 0%,var(--surface) 100%);border:1px solid var(--border);}
-.cal-day.today{border:1.5px solid var(--gold)!important;box-shadow:0 0 0 1px #D9663A33;}
+.cal-day.today{border:1.5px solid var(--gold)!important;box-shadow:0 0 0 1px #E8C96A33;}
 .cal-day.selected{border:1.5px solid var(--accent)!important;background:linear-gradient(135deg,var(--card) 0%,var(--surface) 100%);}
 .cal-day-num{font-size:11px;font-weight:700;color:var(--muted);text-align:center;}
 .cal-day.has-ev .cal-day-num,.cal-day.selected .cal-day-num{color:var(--text);}
@@ -133,7 +133,7 @@ input::placeholder{color:var(--muted);}
 .form-sec h4{color:var(--gold);font-size:13px;margin-bottom:10px;font-weight:700;}
 .lbl{color:var(--muted);font-size:12px;display:block;margin-bottom:4px;}
 .assigned-item{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:8px;padding:7px 10px;margin-bottom:6px;}
-.link-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:8px;font-size:12px;font-weight:600;text-decoration:none;border:1px solid var(--border);color:var(--accent);background:#2F7D5B11;}
+.link-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:8px;font-size:12px;font-weight:600;text-decoration:none;border:1px solid var(--border);color:var(--accent);background:#7B6FD411;}
 .modal{display:none;position:fixed;inset:0;background:#000000BB;z-index:600;align-items:center;justify-content:center;padding:16px;}
 .modal-box{background:linear-gradient(160deg,var(--card) 0%,var(--surface) 100%);border:1px solid var(--border);border-radius:20px;padding:20px;width:100%;max-width:440px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px -16px #00000088;}
 .roles-check{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
@@ -144,23 +144,21 @@ input::placeholder{color:var(--muted);}
 <style id="renovacion">
 /* ═══════════ RENOVACIÓN 2026 · sistema de diseño ═══════════ */
 :root{
-  --bg:#17120E;--surface:#1F1913;--card:#282019;--border:#3B3126;
-  --gold:#E0714A;--gold-dim:#B8532E;--accent:#6CC3A0;
-  --text:#F3EADB;--muted:#A89A87;--danger:#EF7B76;--success:#6CC3A0;--warn:#F0AD3A;
+  --bg:#07070D;--surface:#0F0F1A;--card:#151522;--border:#26263B;
+  --gold:#F2CF74;--gold-dim:#B89A3C;--accent:#8E82F2;
+  --text:#F4F3F8;--muted:#9996B0;--danger:#F0707B;--success:#6FD1A0;--warn:#F5A524;
   --r-md:14px;--r-lg:20px;--r-xl:28px;
   --shadow:0 12px 32px -14px rgba(0,0,0,.65);
-  --glass:rgba(40,32,25,.82);
-  --hero:#1F5C4A;--ink:#33271C;--on-hero:#F5EEE1;
+  --glass:rgba(21,21,34,.74);
   --nav-h:66px;
   --safe-b:env(safe-area-inset-bottom,0px);
 }
 body.light-theme{
-  --bg:#F5EEE1;--surface:#FBF6EC;--card:#FFFDF8;--border:#E4D7BF;
-  --gold:#C2542D;--gold-dim:#9E3F1C;--accent:#1F5C4A;
-  --text:#2B2118;--muted:#85766A;--danger:#B93A3A;--success:#2F7D5B;--warn:#D98A00;
-  --shadow:0 10px 26px -16px rgba(80,50,20,.35);
-  --glass:rgba(255,253,248,.88);
-  --ink:#2B2118;
+  --bg:#F4F3FA;--surface:#FFFFFF;--card:#FFFFFF;--border:#E3E1F0;
+  --gold:#B08A22;--gold-dim:#8F6F14;--accent:#5B4FD1;
+  --text:#17162A;--muted:#6B6985;--danger:#D64555;--success:#1F9A66;--warn:#D98A00;
+  --shadow:0 12px 30px -16px rgba(60,50,140,.30);
+  --glass:rgba(255,255,255,.82);
 }
 html{-webkit-tap-highlight-color:transparent;}
 ::selection{background:rgba(142,130,242,.35);}
@@ -172,10 +170,14 @@ body{
 }
 body::before{
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(60% 38% at 0% 0%,rgba(31,92,74,.28),transparent 70%),radial-gradient(50% 32% at 100% 0%,rgba(224,113,74,.12),transparent 70%);
+  background:
+    radial-gradient(60% 38% at 8% -6%,rgba(142,130,242,.20),transparent 70%),
+    radial-gradient(50% 32% at 100% 2%,rgba(242,207,116,.10),transparent 70%);
 }
 body.light-theme::before{
-  background:radial-gradient(60% 40% at 0% 0%,rgba(194,84,45,.10),transparent 70%);
+  background:
+    radial-gradient(60% 38% at 8% -6%,rgba(91,79,209,.10),transparent 70%),
+    radial-gradient(50% 32% at 100% 2%,rgba(176,138,34,.08),transparent 70%);
 }
 button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 
@@ -343,73 +345,44 @@ body.light-theme .hero{background:linear-gradient(180deg,rgba(91,79,209,.18) 0%,
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;}
 }
 
-/* ═══ Editorial cálido ═══ */
-h1,h2,.hero-name,.sec-title,.stat-num,.sec-label{font-family:'Fraunces',Georgia,serif;}
-.hero-name,.sec-title,.sec-label,.stat-num{letter-spacing:-.4px;}
-.hero,body.light-theme .hero{background:var(--hero);border-radius:0 0 36px 36px;padding-bottom:58px;}
-.hero *{color:var(--on-hero);}
-.hero-glow{background:radial-gradient(circle,rgba(242,190,120,.35),transparent 70%);}
-.hero-rol{opacity:.85;}
-.hero-avatar{background:var(--on-hero);border-color:var(--on-hero);box-shadow:0 12px 26px -12px rgba(0,0,0,.5);}
-.stat-card{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:22px;}
-.stat-card.stat-accent{border-color:var(--accent);}
-.nav{background:var(--ink);border-color:var(--ink);}
-.nav .nav-btn .icon,.nav .nav-btn .label{color:#BFB29F;}
-.nav .nav-btn.active{background:rgba(255,255,255,.13);}
-.nav .nav-btn.active .icon,.nav .nav-btn.active .label{color:#F5EEE1;}
-.btn-primary{background:var(--gold);color:#fff;box-shadow:0 8px 18px -10px rgba(194,84,45,.85);}
-.btn-accent{background:linear-gradient(135deg,#2F7D5B,#1F5C4A);color:#fff;box-shadow:0 8px 18px -10px rgba(31,92,74,.8);}
-.brand-mark{background:linear-gradient(135deg,#2F7D5B,#1F5C4A);box-shadow:0 8px 18px -8px rgba(31,92,74,.8);}
-#btn-entrar{color:#fff!important;}
-.ms-btn-next{color:#fff!important;}
-.sec-hero{background:linear-gradient(180deg,rgba(31,92,74,.16) 0%,transparent 100%);}
-.prox-card{border-radius:22px;}
-.prox-card:first-child{background:var(--ink)!important;border-color:var(--ink)!important;}
-.prox-card:first-child *{color:#F5EEE1!important;}
-.prox-card:first-child .rel-chip{background:var(--gold)!important;color:#fff!important;}
-.prox-card:first-child div[style*="background:var(--bg)"]{background:rgba(255,255,255,.1)!important;}
-@media(min-width:768px){
-  .sidebar-btn.active{background:rgba(31,92,74,.14);color:var(--gold);border:1px solid rgba(31,92,74,.3);}
-}
-
 </style>
 <style id="chat-nuevo">
 #next-svc{padding:0 16px;margin:14px 0 4px}
-.ns-card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:18px;box-shadow:0 6px 24px rgba(43,33,24,.08)}
+.ns-card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:18px;box-shadow:0 6px 24px rgba(60,50,140,.14)}
 .ns-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .ns-lbl{font-size:11px;font-weight:800;letter-spacing:.9px;color:var(--muted);text-transform:uppercase}
-.ns-count{font-size:11px;font-weight:800;color:#fff;background:var(--gold);padding:4px 10px;border-radius:99px;letter-spacing:.5px}
-.ns-title{font-family:'Fraunces',Georgia,serif;font-size:22px;font-weight:700;line-height:1.2;cursor:pointer}
+.ns-count{font-size:11px;font-weight:800;color:#fff;background:var(--accent);padding:4px 10px;border-radius:99px;letter-spacing:.5px}
+.ns-title{font-size:22px;font-weight:700;line-height:1.2;cursor:pointer}
 .ns-meta{font-size:13px;color:var(--muted);margin-top:4px;}
 .ns-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .ns-chip{font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--border);color:var(--text)}
-.ns-chip.rol{background:#1F5C4A18;color:var(--accent);border-color:#1F5C4A33}
+.ns-chip.rol{background:#5A4FB018;color:var(--accent);border-color:#5A4FB033}
 .ns-conf{margin-top:14px;padding-top:14px;border-top:1px dashed var(--border)}
 .ns-conf-t{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px}
 .ns-btns{display:flex;gap:6px}
 .ns-btns button{flex:1;border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:12px;padding:10px 4px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
 .ns-btns button.on-ok{background:var(--accent);border-color:var(--accent);color:#fff}
 .ns-btns button.on-no{background:var(--danger);border-color:var(--danger);color:#fff}
-.ns-btns button.on-cub{background:var(--gold);border-color:var(--gold);color:#fff}
+.ns-btns button.on-cub{background:var(--accent);border-color:var(--accent);color:#fff}
 .est-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .est-chip{font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--bg);border:1px solid var(--border);color:var(--muted)}
-.pill-key{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--gold);color:#fff}
+.pill-key{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--accent);color:#fff}
 .pill-dur{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--bg);border:1px solid var(--border);color:var(--muted)}
 .item-nota{font-size:11px;color:var(--muted);margin-top:6px;font-style:italic}
-.grp-count{margin-left:auto;font-size:10px;font-weight:700;color:var(--accent);background:#1F5C4A14;padding:2px 8px;border-radius:99px;text-transform:none;letter-spacing:0}
-.chat-badge{position:absolute;top:2px;right:6px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--gold);color:#fff;font-size:10px;font-weight:800;display:none;align-items:center;justify-content:center;line-height:1}
+.grp-count{margin-left:auto;font-size:10px;font-weight:700;color:var(--accent);background:#5A4FB014;padding:2px 8px;border-radius:99px;text-transform:none;letter-spacing:0}
+.chat-badge{position:absolute;top:2px;right:6px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--accent);color:#fff;font-size:10px;font-weight:800;display:none;align-items:center;justify-content:center;line-height:1}
 .chat-badge.dot{min-width:9px;width:9px;height:9px;padding:0;top:4px;right:10px}
 .nav-btn,.mas-item{position:relative}
-.chat-h{font-family:'Fraunces',Georgia,serif;font-size:26px;margin:4px 0 12px}
+.chat-h{font-size:26px;margin:4px 0 12px}
 .chat-rooms{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px;scrollbar-width:none}
 .chat-room{flex-shrink:0;border:1.5px solid var(--border);background:var(--card);color:var(--text);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;position:relative}
-.chat-room.on{background:var(--ink,#2B2118);color:#fff;border-color:var(--ink,#2B2118)}
-.chat-room .cr-n{display:inline-block;margin-left:6px;background:var(--gold);color:#fff;border-radius:99px;font-size:10px;padding:1px 6px}
+.chat-room.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chat-room .cr-n{display:inline-block;margin-left:6px;background:var(--accent);color:#fff;border-radius:99px;font-size:10px;padding:1px 6px}
 .chat-list{background:var(--bg);border:1px solid var(--border);border-radius:18px;padding:12px;height:calc(100vh - 360px);min-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
 .chat-day{align-self:center;font-size:10px;font-weight:700;color:var(--muted);background:var(--card);border:1px solid var(--border);padding:2px 10px;border-radius:99px;margin:6px 0}
 .chat-msg{touch-action:pan-y;max-width:82%;align-self:flex-start;background:var(--card);border:1px solid var(--border);border-radius:16px 16px 16px 4px;padding:8px 12px}
 .chat-msg.mine{align-self:flex-end;background:var(--accent);color:#fff;border-color:var(--accent);border-radius:16px 16px 4px 16px}
-.chat-who{font-size:11px;font-weight:800;color:var(--gold);margin-bottom:2px}
+.chat-who{font-size:11px;font-weight:800;color:var(--accent);margin-bottom:2px}
 .chat-txt{font-size:14px;line-height:1.35;word-break:break-word;white-space:pre-wrap}
 .chat-txt a{color:inherit;text-decoration:underline}
 .chat-foot{font-size:10px;opacity:.65;margin-top:3px;display:flex;gap:8px;justify-content:flex-end;align-items:center}
@@ -417,32 +390,32 @@ h1,h2,.hero-name,.sec-title,.stat-num,.sec-label{font-family:'Fraunces',Georgia,
 .chat-empty{margin:auto;text-align:center;color:var(--muted);font-size:13px}
 .chat-form{display:flex;gap:8px;margin-top:10px}
 .chat-form input{flex:1;width:auto!important;border-radius:99px!important;padding:12px 16px!important}
-.chat-form button{border:none;background:var(--gold);color:#fff;font-weight:800;border-radius:99px;padding:0 20px;cursor:pointer;font-family:inherit}
+.chat-form button{border:none;background:var(--accent);color:#fff;font-weight:800;border-radius:99px;padding:0 20px;cursor:pointer;font-family:inherit}
 .chat-note{font-size:11px;color:var(--muted);margin-top:8px;text-align:center}
-.chat-quote{border-left:3px solid var(--gold);background:rgba(0,0,0,.06);border-radius:8px;padding:4px 8px;margin-bottom:5px;font-size:12px;cursor:pointer}
+.chat-quote{border-left:3px solid var(--accent);background:rgba(0,0,0,.06);border-radius:8px;padding:4px 8px;margin-bottom:5px;font-size:12px;cursor:pointer}
 .chat-msg.mine .chat-quote{border-left-color:#fff;background:rgba(255,255,255,.18)}
 .chat-quote b{display:block;font-size:11px}
 .chat-quote span{display:block;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chat-msg.flash{animation:chflash 1.2s}
-@keyframes chflash{0%,60%{box-shadow:0 0 0 3px var(--gold)}100%{box-shadow:none}}
+@keyframes chflash{0%,60%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:none}}
 .chat-seen{cursor:pointer}
 .chat-rep{border:none;background:none;cursor:pointer;font-size:13px;padding:0;opacity:.8;color:inherit}
-.chat-replybar{display:flex;align-items:center;gap:8px;margin-top:10px;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:12px;padding:8px 10px}
+.chat-replybar{display:flex;align-items:center;gap:8px;margin-top:10px;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:12px;padding:8px 10px}
 .chat-replybar .rb-txt{flex:1;min-width:0;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chat-replybar button{border:none;background:none;color:var(--muted);font-size:16px;cursor:pointer}
 .chat-rows{display:flex;flex-direction:column;gap:10px}
 .chat-row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px;cursor:pointer;width:100%;text-align:left;font-family:inherit;color:var(--text)}
 .chat-row:active{transform:scale(.98)}
-.cr-ico{width:46px;height:46px;border-radius:50%;background:#1F5C4A18;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.cr-ico{width:46px;height:46px;border-radius:50%;background:#5A4FB018;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
 .cr-mid{flex:1;min-width:0}
 .cr-name{font-size:15px;font-weight:800}
 .cr-prev{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cr-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
 .cr-time{font-size:10px;color:var(--muted)}
-.cr-n{background:var(--gold);color:#fff;border-radius:99px;font-size:11px;font-weight:800;min-width:20px;text-align:center;padding:2px 6px}
+.cr-n{background:var(--accent);color:#fff;border-radius:99px;font-size:11px;font-weight:800;min-width:20px;text-align:center;padding:2px 6px}
 .chat-head{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
 .chat-head button{border:1px solid var(--border);background:var(--card);color:var(--text);width:38px;height:38px;border-radius:50%;font-size:24px;line-height:1;cursor:pointer;padding:0 0 3px}
-#chat-title{font-family:'Fraunces',Georgia,serif;font-size:22px;font-weight:700}
+#chat-title{font-size:22px;font-weight:700}
 @media(max-width:600px){.chat-list{height:calc(100vh - 330px)}}
 </style>
 </head>
@@ -452,8 +425,8 @@ h1,h2,.hero-name,.sec-title,.stat-num,.sec-label{font-family:'Fraunces',Georgia,
 <div id="offline-bar">Sin conexión a internet</div>
 
 <div id="login-screen" style="overflow:hidden">
-  <div style="position:absolute;top:-80px;left:-60px;width:240px;height:240px;background:radial-gradient(circle,#2F7D5B44 0%,transparent 70%)"></div>
-  <div style="position:absolute;bottom:-100px;right:-60px;width:280px;height:280px;background:radial-gradient(circle,#D9663A33 0%,transparent 70%)"></div>
+  <div style="position:absolute;top:-80px;left:-60px;width:240px;height:240px;background:radial-gradient(circle,#7B6FD444 0%,transparent 70%)"></div>
+  <div style="position:absolute;bottom:-100px;right:-60px;width:280px;height:280px;background:radial-gradient(circle,#E8C96A33 0%,transparent 70%)"></div>
   <div class="login-box" style="position:relative;z-index:2">
     <div style="text-align:center;margin-bottom:28px">
       <div class="brand-mark big" style="margin:0 auto 22px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></div>
@@ -469,7 +442,7 @@ h1,h2,.hero-name,.sec-title,.stat-num,.sec-label{font-family:'Fraunces',Georgia,
       <input type="checkbox" id="remember-me" style="accent-color:var(--accent);width:16px;height:16px"/>
       <label for="remember-me" style="font-size:13px;color:var(--muted)">Recordarme en este dispositivo</label>
     </div>
-    <button class="btn-full" id="btn-entrar" style="width:100%;background:linear-gradient(135deg,#D9663A 0%,#B8481F 100%);color:#1A1408;border:none;border-radius:12px;padding:15px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 10px 24px -8px #D9663A55">Entrar</button>
+    <button class="btn-full" id="btn-entrar" style="width:100%;background:linear-gradient(135deg,#E8C96A 0%,#D4AE4A 100%);color:#1A1408;border:none;border-radius:12px;padding:15px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 10px 24px -8px #E8C96A55">Entrar</button>
     <div style="text-align:center;margin-top:28px;font-size:11px;color:var(--muted);letter-spacing:.8px;text-transform:uppercase;font-weight:700">Fuente de Vida</div>
   </div>
 </div>
@@ -521,7 +494,7 @@ h1,h2,.hero-name,.sec-title,.stat-num,.sec-label{font-family:'Fraunces',Georgia,
   <!-- User bottom -->
   <div style="margin-top:auto;padding:14px 16px;border-top:1px solid var(--border)">
     <div id="sidebar-user" style="display:flex;align-items:center;gap:10px">
-      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#5FB08F);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0" id="sidebar-user-avatar">🎸</div>
+      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#9590E0);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0" id="sidebar-user-avatar">🎸</div>
       <div style="flex:1">
         <div style="font-size:13px;font-weight:700" id="sidebar-user-name">-</div>
         <div style="font-size:10px;color:var(--gold)" id="sidebar-user-role">Músico</div>
@@ -558,7 +531,7 @@ h1,h2,.hero-name,.sec-title,.stat-num,.sec-label{font-family:'Fraunces',Georgia,
   </div>
   <div id="next-svc"></div>
   <div style="padding:20px 16px 0">
-    <div id="bday-hoy" style="display:none;background:linear-gradient(135deg,#D9663A 0%,#F0A500 100%);border-radius:16px;padding:14px;margin-bottom:16px"></div>
+    <div id="bday-hoy" style="display:none;background:linear-gradient(135deg,#E8C96A 0%,#F0A500 100%);border-radius:16px;padding:14px;margin-bottom:16px"></div>
     <div id="mis-cuotas-card" style="display:none"></div>
     <div id="bloquear-fechas-card" style="display:none"></div>
     <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px">
@@ -586,7 +559,7 @@ h1,h2,.hero-name,.sec-title,.stat-num,.sec-label{font-family:'Fraunces',Georgia,
       <button class="btn btn-ghost btn-sm" id="cal-next-btn">›</button>
     </div>
   </div>
-  <div style="display:flex;gap:10px;margin-bottom:10px;font-size:11px" id="cal-legend"><span>🟢 Servicio</span><span>🟠 Ensayo</span><span>🔵 Ayuno</span></div>
+  <div style="display:flex;gap:10px;margin-bottom:10px;font-size:11px" id="cal-legend"><span>🟣 Servicio</span><span>🟡 Ensayo</span><span>🟢 Ayuno</span></div>
   <div class="cal-hdr-row" id="cal-hdr"></div>
   <div class="cal-grid" id="cal-grid"></div>
   <div id="cal-ev-list"></div>
@@ -661,7 +634,7 @@ h1,h2,.hero-name,.sec-title,.stat-num,.sec-label{font-family:'Fraunces',Georgia,
           <h4 style="margin-bottom:8px">🎤 Presididor</h4>
           <input type="hidden" id="ev-presididor"/>
           <div id="ev-presididor-display" style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;cursor:pointer;margin-bottom:14px">
-            <span id="ev-presididor-avatar" style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#5FB08F);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🎤</span>
+            <span id="ev-presididor-avatar" style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#9590E0);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🎤</span>
             <span id="ev-presididor-nombre" style="flex:1;font-size:13px;font-weight:600;color:var(--muted)">-- Seleccionar presididor --</span>
             <span style="color:var(--muted);font-size:16px">›</span>
           </div>
@@ -1169,7 +1142,7 @@ h1,h2,.hero-name,.sec-title,.stat-num,.sec-label{font-family:'Fraunces',Georgia,
 
 <!-- FOTO LIGHTBOX -->
 <div id="foto-lightbox" style="position:fixed;inset:0;background:#000000ee;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:999">
-  <div id="foto-lightbox-img" style="width:min(85vw,340px);height:min(85vw,340px);border-radius:50%;background-size:cover;background-position:center;border:3px solid var(--accent);box-shadow:0 0 60px #2F7D5B66"></div>
+  <div id="foto-lightbox-img" style="width:min(85vw,340px);height:min(85vw,340px);border-radius:50%;background-size:cover;background-position:center;border:3px solid var(--accent);box-shadow:0 0 60px #7B6FD466"></div>
   <div id="foto-lightbox-nombre" style="font-size:18px;font-weight:800;margin-top:20px;color:#fff"></div>
   <div id="foto-lightbox-rol" style="font-size:13px;color:var(--accent);margin-top:4px"></div>
   <button id="foto-lightbox-close" style="margin-top:24px;border:none;background:#ffffff22;color:#fff;border-radius:99px;padding:10px 24px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer">✕ Cerrar</button>
@@ -1180,7 +1153,7 @@ h1,h2,.hero-name,.sec-title,.stat-num,.sec-label{font-family:'Fraunces',Georgia,
   <div style="background:var(--surface);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0">
     <button id="btn-letra-editor-back" style="border:none;background:var(--card);color:var(--muted);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer">← Volver</button>
     <div id="letra-editor-title" style="flex:1;font-size:15px;font-weight:800;color:var(--gold)">🎵 Editar letra</div>
-    <button id="btn-letra-editor-save" style="border:none;background:linear-gradient(135deg,var(--accent),#174738);color:#fff;border-radius:8px;padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer">✓ Guardar</button>
+    <button id="btn-letra-editor-save" style="border:none;background:linear-gradient(135deg,var(--accent),#4A3F9F);color:#fff;border-radius:8px;padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer">✓ Guardar</button>
   </div>
   <div style="background:var(--surface);border-bottom:1px solid var(--border);padding:8px 16px;display:flex;align-items:center;gap:6px;flex-shrink:0;overflow-x:auto">
     <button class="letra-tool-btn" data-insert="[Introducción]">+ Intro</button>
@@ -1251,7 +1224,7 @@ h1,h2,.hero-name,.sec-title,.stat-num,.sec-label{font-family:'Fraunces',Georgia,
       <div id="multiselect-title" style="font-size:15px;font-weight:800"></div>
       <div id="multiselect-sub" style="font-size:11px;color:var(--muted);margin-top:1px"></div>
     </div>
-    <button id="btn-save-multiselect" style="border:none;background:linear-gradient(135deg,var(--accent),#174738);color:#fff;border-radius:8px;padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer">✓ Guardar</button>
+    <button id="btn-save-multiselect" style="border:none;background:linear-gradient(135deg,var(--accent),#4A3F9F);color:#fff;border-radius:8px;padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer">✓ Guardar</button>
   </div>
   <div style="padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0">
     <input id="multiselect-search" placeholder="🔍 Buscar..." style="width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-family:inherit;font-size:13px;outline:none"/>
@@ -1404,8 +1377,8 @@ const hookHoraInput = id => {}; // ya no se necesita normHora con el nuevo dise�
 const fmtHoraRango = (ini,fin) => { if(!ini&&!fin) return ''; return fmtHora(ini)+(fin?' - '+fmtHora(fin):''); };
 const toast = m => { const t=$('toast'); t.textContent=m; t.style.opacity=1; setTimeout(()=>t.style.opacity=0,2500); };
 const roleIcon = r => ({'Líder':'🎤','Voz':'🎙️','Guitarra':'🎸','Bajo':'🎵','Teclado/Piano':'🎹','Batería':'🥁','Saxofón':'🎷','Presentación':'📽️','Transmisión':'📡','Sonidista':'🔊'}[r]||'🎶');
-const tipoColor = t => ({'Servicio':'var(--accent)','Ensayo':'var(--gold)','Ayuno':'#3B7FB5','Actividad':'var(--warn)'}[t]||'var(--muted)');
-const tipoBg = t => ({'Servicio':'#2F7D5B22','Ensayo':'#D9663A22','Ayuno':'#3B7FB522','Actividad':'#F0A50022'}[t]||'');
+const tipoColor = t => ({'Servicio':'var(--accent)','Ensayo':'var(--gold)','Ayuno':'var(--success)','Actividad':'var(--warn)'}[t]||'var(--muted)');
+const tipoBg = t => ({'Servicio':'#7B6FD422','Ensayo':'#E8C96A22','Ayuno':'#7EC8A022','Actividad':'#F0A50022'}[t]||'');
 const ROLES_EV = ['Líder','Voz','Guitarra','Bajo','Teclado/Piano','Batería','Saxofón','Presentación','Transmisión','Sonidista','Otros'];
 const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 
@@ -1663,7 +1636,7 @@ function renderCanciones() {
   if(!filtered.length){el.innerHTML='<div style="color:var(--muted);text-align:center;padding:32px">No se encontraron canciones</div>';return;}
   const makeCard = c => {
     const card=document.createElement('div'); card.className='card';
-    const badges='<span class="badge" style="background:#D9663A22;color:var(--gold);border:1px solid #D9663A44">🎼 '+c.tono+'</span>'+(c.bpm?' <span class="badge" style="background:#9590B022;color:var(--muted);border:1px solid #9590B044">'+c.bpm+' BPM</span>':'')+(c.nueva?' <span class="badge" style="background:#F0A50022;color:var(--warn);border:1px solid #F0A50044">🆕 Nueva</span>':'')+(c.aprender?' <span class="badge" style="background:#7EC8A022;color:var(--success);border:1px solid #7EC8A044">📚 Por aprender</span>':'')+(c.tags||[]).map(t=>' <span class="badge" style="background:#2F7D5B22;color:var(--accent);border:1px solid #2F7D5B44">'+t+'</span>').join('');
+    const badges='<span class="badge" style="background:#E8C96A22;color:var(--gold);border:1px solid #E8C96A44">🎼 '+c.tono+'</span>'+(c.bpm?' <span class="badge" style="background:#9590B022;color:var(--muted);border:1px solid #9590B044">'+c.bpm+' BPM</span>':'')+(c.nueva?' <span class="badge" style="background:#F0A50022;color:var(--warn);border:1px solid #F0A50044">🆕 Nueva</span>':'')+(c.aprender?' <span class="badge" style="background:#7EC8A022;color:var(--success);border:1px solid #7EC8A044">📚 Por aprender</span>':'')+(c.tags||[]).map(t=>' <span class="badge" style="background:#7B6FD422;color:var(--accent);border:1px solid #7B6FD444">'+t+'</span>').join('');
     const links=(c.linkLetra?'<a href="'+c.linkLetra+'" target="_blank" class="link-btn">📄 Letra</a>':'')+(c.linkAcordes?' <a href="'+c.linkAcordes+'" target="_blank" class="link-btn">🎼 Acordes</a>':'')+(c.linkYoutube?' <a href="'+c.linkYoutube+'" target="_blank" class="link-btn" style="background:#FF000011;border-color:#FF000044;color:#FF4444">🎬 YouTube</a>':'');
     card.innerHTML='<div class="row" style="align-items:flex-start"><div style="flex:1"><div style="font-weight:700;font-size:14px">'+c.titulo+'</div><div style="color:var(--muted);font-size:12px;margin-bottom:7px">'+(c.artista||'')+'</div><div style="margin-bottom:8px">'+badges+'</div><div>'+links+'</div></div></div>';
     if(CU&&CU.admin){
@@ -1757,7 +1730,7 @@ function renderMusicos() {
   };
   const makeCard = m => {
     const card=document.createElement('div'); card.className='card';
-    const rolesBadges=(m.roles||[m.rol]).map(r=>'<span class="badge" style="background:#2F7D5B22;color:var(--accent);border:1px solid #2F7D5B44">'+roleIcon(r)+' '+r+'</span>').join(' ');
+    const rolesBadges=(m.roles||[m.rol]).map(r=>'<span class="badge" style="background:#7B6FD422;color:var(--accent);border:1px solid #7B6FD444">'+roleIcon(r)+' '+r+'</span>').join(' ');
     const dispBadge='<span class="badge" style="background:'+(m.disponible?'#7EC8A022':'#E06C7522')+';color:'+(m.disponible?'var(--success)':'var(--danger)')+';border:1px solid '+(m.disponible?'#7EC8A044':'#E06C7544')+'">'+(m.disponible?'Disponible':'No disponible')+'</span>';
     const accesoHtml = (CU&&CU.admin) ? '<div style="font-size:11px;margin-top:4px">📲 '+fmtUltimoAcceso(m.ultimoAcceso)+'</div>' : '';
     const avatarHtml = m.fotoUrl
@@ -1784,7 +1757,7 @@ function renderMusicos() {
         +'</div></div>'
       : '';
 
-    card.innerHTML='<div class="row" style="align-items:flex-start">'+avatarHtml+'<div style="flex:1"><div style="font-weight:600;font-size:14px">'+m.nombre+'</div><div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px">'+rolesBadges+' '+dispBadge+(m.admin?'<span class="badge" style="background:#D9663A22;color:var(--gold);border:1px solid #D9663A44">🔑 Admin</span>':'')+blockedBadge+'</div>'+(m.username?'<div style="color:var(--muted);font-size:11px;margin-top:3px">👤 '+m.username+'</div>':'')+(m.bday?'<div style="color:var(--muted);font-size:11px;margin-top:2px">🎂 '+fmtBday(m.bday)+'</div>':'')+accesoHtml+blockedDatesHtml+'</div></div>';
+    card.innerHTML='<div class="row" style="align-items:flex-start">'+avatarHtml+'<div style="flex:1"><div style="font-weight:600;font-size:14px">'+m.nombre+'</div><div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px">'+rolesBadges+' '+dispBadge+(m.admin?'<span class="badge" style="background:#E8C96A22;color:var(--gold);border:1px solid #E8C96A44">🔑 Admin</span>':'')+blockedBadge+'</div>'+(m.username?'<div style="color:var(--muted);font-size:11px;margin-top:3px">👤 '+m.username+'</div>':'')+(m.bday?'<div style="color:var(--muted);font-size:11px;margin-top:2px">🎂 '+fmtBday(m.bday)+'</div>':'')+accesoHtml+blockedDatesHtml+'</div></div>';
 
     // Toggle fechas bloqueadas
     const blockedBadgeEl = card.querySelector('.blocked-badge');
@@ -2162,7 +2135,7 @@ const renderResumenRoles = () => {
         let cell;
         if(rol){
           const color = isRepeat ? 'var(--warn)' : 'var(--accent)';
-          const bg = isRepeat ? '#F0A50022' : '#2F7D5B22';
+          const bg = isRepeat ? '#F0A50022' : '#7B6FD422';
           cell = '<span style="font-size:10px;font-weight:700;padding:3px 7px;border-radius:7px;background:'+bg+';color:'+color+'">'+rol+'</span>';
         } else {
           cell = '<span style="color:var(--muted)">–</span>';
@@ -2242,12 +2215,12 @@ $('btn-export-pdf').addEventListener('click', () => {
 <style>
   *{box-sizing:border-box;margin:0;padding:0;}
   body{font-family:'Segoe UI',Arial,sans-serif;color:#1a1a1a;padding:30px;max-width:750px;margin:0 auto;}
-  .page-header{text-align:center;border-bottom:2px solid #174738;padding-bottom:16px;margin-bottom:24px;}
-  .page-header h1{font-size:20px;color:#174738;}
+  .page-header{text-align:center;border-bottom:2px solid #4A3F9F;padding-bottom:16px;margin-bottom:24px;}
+  .page-header h1{font-size:20px;color:#4A3F9F;}
   .page-header p{font-size:13px;color:#666;margin-top:4px;}
   .ev-block{margin-bottom:22px;break-inside:avoid;border:1px solid #ddd;border-radius:8px;overflow:hidden;}
-  .ev-header{background:#174738;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
-  .ev-date{font-size:13px;font-weight:700;background:#D9663A;color:#1a1408;padding:2px 10px;border-radius:99px;}
+  .ev-header{background:#4A3F9F;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .ev-date{font-size:13px;font-weight:700;background:#E8C96A;color:#1a1408;padding:2px 10px;border-radius:99px;}
   .ev-title{font-size:15px;font-weight:800;flex:1;}
   .ev-tipo{font-size:11px;background:#ffffff33;padding:2px 8px;border-radius:99px;}
   .ev-hora{font-size:11px;color:#ffffffcc;}
@@ -2255,8 +2228,8 @@ $('btn-export-pdf').addEventListener('click', () => {
   .ev-table tr{border-bottom:1px solid #f0f0f0;}
   .ev-table tr:last-child{border-bottom:none;}
   .ev-table td{padding:7px 14px;font-size:13px;}
-  .ev-table td.lbl{font-weight:700;color:#174738;width:110px;white-space:nowrap;}
-  .repertorio-label{font-weight:700;color:#174738;font-size:12px;padding:6px 14px;background:#f7f7ff;border-top:1px solid #eee;}
+  .ev-table td.lbl{font-weight:700;color:#4A3F9F;width:110px;white-space:nowrap;}
+  .repertorio-label{font-weight:700;color:#4A3F9F;font-size:12px;padding:6px 14px;background:#f7f7ff;border-top:1px solid #eee;}
   .repertorio{list-style:none;padding:8px 14px 10px;display:flex;flex-wrap:wrap;gap:4px 14px;}
   .repertorio li{font-size:12px;color:#333;}
   .footer{text-align:center;margin-top:32px;font-size:11px;color:#999;border-top:1px solid #eee;padding-top:12px;}
@@ -2740,7 +2713,7 @@ const buildEvDetail = (ev, backFn) => {
             </div>
           </div>`; })()}
         </div>
-        <button id="saveEditInfo" style="background:linear-gradient(135deg,var(--accent),#174738);color:#fff;border:none;border-radius:12px;padding:14px;width:100%;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">💾 Guardar cambios</button>
+        <button id="saveEditInfo" style="background:linear-gradient(135deg,var(--accent),#4A3F9F);color:#fff;border:none;border-radius:12px;padding:14px;width:100%;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">💾 Guardar cambios</button>
       `;
       modal.appendChild(sheet);
       document.body.appendChild(modal);
@@ -3008,7 +2981,7 @@ const buildEvDetail = (ev, backFn) => {
           av.style.cursor='pointer';
           av.addEventListener('click',()=>openFotoLightbox(item.fotoUrl,item.nombre,''));
         } else {
-          av.style.background='linear-gradient(135deg,var(--accent),#5FB08F)'; av.textContent=g.icon;
+          av.style.background='linear-gradient(135deg,var(--accent),#9590E0)'; av.textContent=g.icon;
         }
         // Info
         const info=document.createElement('div'); info.style.flex='1';
@@ -3023,7 +2996,7 @@ const buildEvDetail = (ev, backFn) => {
           confBadge.style.cssText='font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;white-space:nowrap';
           if(conf==='confirmo'){ confBadge.style.cssText+='background:#7EC8A022;color:var(--success);border:1px solid #7EC8A044'; confBadge.textContent='✅ Confirmó'; }
           else if(conf==='nopuedo'){ confBadge.style.cssText+='background:#E06C7522;color:var(--danger);border:1px solid #E06C7544'; confBadge.textContent='❌ No puede'; }
-          else if(conf==='cubran'){ confBadge.style.cssText+='background:#C2542D22;color:var(--gold);border:1px solid #C2542D44'; confBadge.textContent='🔄 Busca reemplazo'; }
+          else if(conf==='cubran'){ confBadge.style.cssText+='background:#F0A50022;color:var(--gold);border:1px solid #F0A50044'; confBadge.textContent='🔄 Busca reemplazo'; }
           else { confBadge.style.cssText+='background:var(--border);color:var(--muted)'; confBadge.textContent='⏳ Pendiente'; }
           row.appendChild(confBadge);
         }
@@ -3186,7 +3159,7 @@ function renderEventos() {
     div.style.cssText='background:linear-gradient(135deg,var(--card) 0%,var(--surface) 100%);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:14px;position:relative;overflow:hidden;cursor:pointer';
     div.addEventListener('click',()=>showEvDetail(ev.id, 'eventos'));
     const horaStr=ev.horaIni?'<div style="color:var(--muted);font-size:11px;margin-top:3px">⏰ '+fmtHoraRango(ev.horaIni,ev.horaFin)+'</div>':'';
-    const badges='<span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 9px;border-radius:99px;background:'+tipoBg(ev.tipo)+';color:'+tipoColor(ev.tipo)+'">'+ev.tipo+'</span>'+(ev.tipo!=='Ayuno'?' <span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 9px;border-radius:99px;background:#D9663A18;color:var(--gold)">'+(ev.orden||[]).filter(i=>i.tipo==='cancion').length+'🎵</span> <span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 9px;border-radius:99px;background:#8C88A022;color:var(--muted)">'+(ev.asignados||[]).length+'🎸</span>':'');
+    const badges='<span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 9px;border-radius:99px;background:'+tipoBg(ev.tipo)+';color:'+tipoColor(ev.tipo)+'">'+ev.tipo+'</span>'+(ev.tipo!=='Ayuno'?' <span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 9px;border-radius:99px;background:#E8C96A18;color:var(--gold)">'+(ev.orden||[]).filter(i=>i.tipo==='cancion').length+'🎵</span> <span style="display:inline-block;font-size:10px;font-weight:700;padding:3px 9px;border-radius:99px;background:#8C88A022;color:var(--muted)">'+(ev.asignados||[]).length+'🎸</span>':'');
     const [y,mo,d] = (ev.fecha||'').split('-');
     const mesAbrev = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'][parseInt(mo)-1]||'';
     div.innerHTML='<div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:'+tipoColor(ev.tipo)+'"></div>'
@@ -3282,10 +3255,10 @@ function renderCalList(date) {
 
     // Build team summary
     const gruposEquipo = [
-      {icon:'🎸', label:'Música', arr: ev.asignados||[], color:'var(--accent)', bg:'#2F7D5B22'},
+      {icon:'🎸', label:'Música', arr: ev.asignados||[], color:'var(--accent)', bg:'#7B6FD422'},
       {icon:'🎙️', label:'Voces', arr: ev.vozAsignados||[], color:'#F0A500', bg:'#F0A50022'},
-      {icon:'🔊', label:'Sonido', arr: ev.sonidoAsignados||[], color:'var(--gold)', bg:'#D9663A22'},
-      {icon:'📡', label:'Multi', arr: ev.multiAsignados||[], color:'var(--gold)', bg:'#D9663A22'},
+      {icon:'🔊', label:'Sonido', arr: ev.sonidoAsignados||[], color:'var(--gold)', bg:'#E8C96A22'},
+      {icon:'📡', label:'Multi', arr: ev.multiAsignados||[], color:'var(--gold)', bg:'#E8C96A22'},
       {icon:'🛒', label:'Pulpería', arr: (ev.pulperia||[]).map(id=>({musId:id})), color:'var(--success)', bg:'#7EC8A022'},
     ];
     // Add presididor if present
@@ -3294,7 +3267,7 @@ function renderCalList(date) {
       const presName = ev.director.startsWith('c_')
         ? cantantes.find(x=>x.id===ev.director.slice(2))?.nombre
         : musicos.find(x=>x.id===(ev.director.startsWith('m_')?ev.director.slice(2):ev.director))?.nombre;
-      if(presName) presididorHtml += '<div style="display:flex;align-items:center;gap:6px;margin-top:5px"><span style="font-size:12px">🎤</span><span style="font-size:10px;color:var(--muted);font-weight:700;width:52px;flex-shrink:0">Presididor</span><span style="display:inline-block;font-size:10px;font-weight:600;padding:1px 7px;border-radius:99px;background:#5FB08F22;color:#C9BFFF;margin:1px 2px">'+presName+'</span></div>';
+      if(presName) presididorHtml += '<div style="display:flex;align-items:center;gap:6px;margin-top:5px"><span style="font-size:12px">🎤</span><span style="font-size:10px;color:var(--muted);font-weight:700;width:52px;flex-shrink:0">Presididor</span><span style="display:inline-block;font-size:10px;font-weight:600;padding:1px 7px;border-radius:99px;background:#9590E022;color:#C9BFFF;margin:1px 2px">'+presName+'</span></div>';
     }
     if((ev.predicadores||[]).length){
       const predNombres = ev.predicadores.map(id=>{
@@ -3312,7 +3285,7 @@ function renderCalList(date) {
         +'<span style="font-size:12px">🎵</span>'
         +'<span style="font-size:10px;color:var(--muted);font-weight:700;width:52px;flex-shrink:0">Canciones</span>'
         +'<div style="display:flex;flex-wrap:wrap;gap:3px">'
-        +cancionesOrden.map((c,i)=>'<span style="display:inline-block;font-size:10px;font-weight:600;padding:1px 7px;border-radius:99px;background:#2F7D5B22;color:var(--accent);margin:1px 2px">'+(i+1)+'. '+c.titulo+(c.tono?' ('+c.tono+')':'')+'</span>').join('')
+        +cancionesOrden.map((c,i)=>'<span style="display:inline-block;font-size:10px;font-weight:600;padding:1px 7px;border-radius:99px;background:#7B6FD422;color:var(--accent);margin:1px 2px">'+(i+1)+'. '+c.titulo+(c.tono?' ('+c.tono+')':'')+'</span>').join('')
         +'</div></div></div>'
       : '';
 
@@ -3378,7 +3351,7 @@ function renderDashboard() {
     div.className='prox-card';
     const dd=Math.round((new Date((ev.fecha||hoy)+'T12:00:00')-new Date(hoy+'T12:00:00'))/86400000);
     const rel=dd<=0?'Hoy':dd===1?'Mañana':'En '+dd+' días';
-    const relStyle=dd<=1?'background:var(--gold);color:#fff':'background:var(--bg);color:var(--muted)';
+    const relStyle=dd<=1?'background:var(--gold);color:#1A1408':'background:var(--bg);color:var(--muted)';
     div.addEventListener('click',()=>{
       goTab('eventos', false); // switch view internally without polluting history as 'from eventos'
       showEvDetail(ev.id, 'inicio');
@@ -3409,8 +3382,8 @@ function renderDashboard() {
   const bmEl=$('bday-mes');
   if(bmEl){if(!bdayMes.length){bmEl.innerHTML='<div style="color:var(--muted);font-size:13px;padding:8px 0">No hay cumpleaños este mes</div>';}
   else{bmEl.innerHTML=bdayMes.map(m=>{const[y,mm,dd]=m.bday.split('-');const esHoy=parseInt(mm)===hoyM&&parseInt(dd)===hoyD;
-    return '<div style="flex-shrink:0;background:var(--card);border:1px solid '+(esHoy?'var(--gold)':'var(--border)')+';'+(esHoy?'background:#D9663A11;':'')+'border-radius:14px;padding:10px 14px;text-align:center;min-width:78px">'
-      +'<div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#5FB08F);display:flex;align-items:center;justify-content:center;margin:0 auto 6px;font-size:14px">'+roleIcon(m.rol)+'</div>'
+    return '<div style="flex-shrink:0;background:var(--card);border:1px solid '+(esHoy?'var(--gold)':'var(--border)')+';'+(esHoy?'background:#E8C96A11;':'')+'border-radius:14px;padding:10px 14px;text-align:center;min-width:78px">'
+      +'<div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#9590E0);display:flex;align-items:center;justify-content:center;margin:0 auto 6px;font-size:14px">'+roleIcon(m.rol)+'</div>'
       +'<div style="font-size:11px;font-weight:600;white-space:nowrap">'+m.nombre+'</div>'
       +'<div style="font-size:10px;color:var(--muted);margin-top:2px">'+(esHoy?'Hoy':dd+'/'+mm)+'</div>'
     +'</div>';
@@ -3425,16 +3398,16 @@ function renderDashboard() {
     const artista = c?(c.artista||''):'';
     return '<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--border)">'
       +'<div style="width:22px;font-size:14px;font-weight:800;color:'+(i<2?'var(--gold)':'var(--muted)')+'">'+(i+1)+'</div>'
-      +'<div style="width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#2F7D5B,#1F5C4A);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">🎵</div>'
+      +'<div style="width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#7B6FD4,#5A4FB0);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">🎵</div>'
       +'<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+titulo+'</div>'+(artista?'<div style="font-size:11px;color:var(--muted)">'+artista+'</div>':'')+'</div>'
-      +'<div style="font-size:11px;font-weight:700;color:var(--gold);background:#D9663A18;padding:3px 9px;border-radius:99px;flex-shrink:0">'+h.count+' veces</div>'
+      +'<div style="font-size:11px;font-weight:700;color:var(--gold);background:#E8C96A18;padding:3px 9px;border-radius:99px;flex-shrink:0">'+h.count+' veces</div>'
     +'</div>';
   }).join('');
   const aprenderHtml = aprender.map(c=>
     '<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--border)">'
       +'<div style="width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#7EC8A0,#5AA87E);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">🎵</div>'
       +'<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+c.titulo+'</div>'+(c.artista?'<div style="font-size:11px;color:var(--muted)">'+c.artista+'</div>':'')+'</div>'
-      +(c.tono?'<div style="font-size:11px;font-weight:700;color:var(--gold);background:#D9663A18;padding:3px 9px;border-radius:99px;flex-shrink:0">'+c.tono+'</div>':'')
+      +(c.tono?'<div style="font-size:11px;font-weight:700;color:var(--gold);background:#E8C96A18;padding:3px 9px;border-radius:99px;flex-shrink:0">'+c.tono+'</div>':'')
     +'</div>'
   ).join('');
   sEl.innerHTML=
@@ -3516,8 +3489,8 @@ const renderResumenCuotas = () => {
   const musList = musicos.filter(m=>m.username).sort((a,b)=>a.nombre.localeCompare(b.nombre));
   const MESES_ABREV = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 
-  let html = '<thead><tr><th style="padding:8px 10px;text-align:left;position:sticky;left:0;background:var(--surface);color:#D9663A;font-weight:700;z-index:4;border-right:2px solid var(--border);min-width:120px">Músico</th>';
-  MESES_ABREV.forEach(m => html += '<th style="padding:8px 10px;text-align:center;background:var(--surface);color:#D9663A;font-weight:700;min-width:48px">'+m+'</th>');
+  let html = '<thead><tr><th style="padding:8px 10px;text-align:left;position:sticky;left:0;background:var(--surface);color:#E8C96A;font-weight:700;z-index:4;border-right:2px solid var(--border);min-width:120px">Músico</th>';
+  MESES_ABREV.forEach(m => html += '<th style="padding:8px 10px;text-align:center;background:var(--surface);color:#E8C96A;font-weight:700;min-width:48px">'+m+'</th>');
   html += '</tr></thead><tbody>';
 
   musList.forEach((m,i) => {
@@ -3597,7 +3570,7 @@ const checkEventoProximo = () => {
     html += '<div style="background:var(--surface);border-radius:10px;padding:10px;margin-bottom:8px;text-align:left">';
     html += '<div style="font-weight:700;font-size:13px;color:var(--gold)">'+icono+' '+ev.titulo+cuando+'</div>';
     html += '<div style="color:var(--muted);font-size:12px;margin-top:3px">📅 '+fmtFecha(ev.fecha)+(ev.horaIni?' · ⏰ '+fmtHora(ev.horaIni):'')+'</div>';
-    html += '<div style="margin-top:4px"><span class="badge" style="background:'+tipoBg(ev.tipo)+';color:'+tipoColor(ev.tipo)+';border:1px solid '+tipoColor(ev.tipo)+'44">'+ev.tipo+'</span>'+(miRol?' <span class="badge" style="background:#2F7D5B22;color:var(--accent);border:1px solid #2F7D5B44">'+miRol+'</span>':'')+'</div>';
+    html += '<div style="margin-top:4px"><span class="badge" style="background:'+tipoBg(ev.tipo)+';color:'+tipoColor(ev.tipo)+';border:1px solid '+tipoColor(ev.tipo)+'44">'+ev.tipo+'</span>'+(miRol?' <span class="badge" style="background:#7B6FD422;color:var(--accent);border:1px solid #7B6FD444">'+miRol+'</span>':'')+'</div>';
 
     html += '</div>';
   });
@@ -3607,7 +3580,7 @@ const checkEventoProximo = () => {
   if(myDays.length > 0) {
     const days = getWeekDays();
     const diasNombres = myDays.sort().map(i => days[i]?.nombre).filter(Boolean);
-    html += '<div style="background:var(--surface);border-radius:10px;padding:10px;margin-bottom:8px;text-align:left;border:1px solid #2F7D5B44">';
+    html += '<div style="background:var(--surface);border-radius:10px;padding:10px;margin-bottom:8px;text-align:left;border:1px solid #7B6FD444">';
     html += '<div style="font-weight:700;font-size:13px;color:var(--accent)">🙏 Mis días de ayuno esta semana</div>';
     html += '<div style="color:var(--muted);font-size:12px;margin-top:4px">'+diasNombres.join(', ')+'</div>';
     html += '</div>';
@@ -4022,10 +3995,10 @@ const renderMisCuotasCard = () => {
   }
 
   cardEl.style.display='block';
-  cardEl.innerHTML = '<div style="background:linear-gradient(135deg,#2F7D5B 0%,#174738 100%);border-radius:18px;padding:16px;display:flex;align-items:center;gap:14px;cursor:pointer;margin-bottom:18px;box-shadow:0 10px 26px -10px #2F7D5B66">'
+  cardEl.innerHTML = '<div style="background:linear-gradient(135deg,#7B6FD4 0%,#4A3F9F 100%);border-radius:18px;padding:16px;display:flex;align-items:center;gap:14px;cursor:pointer;margin-bottom:18px;box-shadow:0 10px 26px -10px #7B6FD466">'
     +'<div style="width:46px;height:46px;border-radius:14px;background:#ffffff22;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">💰</div>'
     +'<div style="flex:1"><div style="font-size:14px;font-weight:800;color:#fff">Mis Cuotas</div><div style="font-size:11.5px;color:#ffffffcc;margin-top:2px">Toca para ver tu historial</div></div>'
-    +(pendientesCount>0?'<span style="background:#fff;color:#174738;font-size:10px;font-weight:800;padding:3px 9px;border-radius:99px">'+pendientesCount+' pendiente'+(pendientesCount>1?'s':'')+'</span>':'<span style="color:#fff;font-size:18px">›</span>')
+    +(pendientesCount>0?'<span style="background:#fff;color:#4A3F9F;font-size:10px;font-weight:800;padding:3px 9px;border-radius:99px">'+pendientesCount+' pendiente'+(pendientesCount>1?'s':'')+'</span>':'<span style="color:#fff;font-size:18px">›</span>')
     +'</div>';
   cardEl.onclick = showMisCuotas;
 };
@@ -4132,7 +4105,7 @@ function renderAyuno() {
     const btn = document.createElement('button');
     const sel = myDays.includes(i);
     btn.className = 'btn btn-sm';
-    btn.style.cssText = 'background:'+(sel?'#2F7D5B':'var(--surface)')+';color:'+(sel?'#fff':'var(--muted)')+';border:1px solid '+(sel?'var(--accent)':'var(--border)');
+    btn.style.cssText = 'background:'+(sel?'#7B6FD4':'var(--surface)')+';color:'+(sel?'#fff':'var(--muted)')+';border:1px solid '+(sel?'var(--accent)':'var(--border)');
     btn.textContent = dia.nombre.slice(0,3);
     btn.addEventListener('click', async () => {
       if(!CU) return;
@@ -4166,7 +4139,7 @@ function renderAyuno() {
     div.className = 'card';
     div.style.marginBottom = '8px';
     div.innerHTML = '<div style="font-weight:700;font-size:13px;color:var(--gold);margin-bottom:8px">🙏 '+dia.nombre+' <span style="color:var(--muted);font-size:11px;font-weight:400">('+participants.length+')</span></div>'
-      +'<div style="display:flex;flex-wrap:wrap;gap:6px">'+participants.map(n=>'<span class="badge" style="background:#2F7D5B22;color:var(--accent);border:1px solid #2F7D5B44">'+n+'</span>').join('')+'</div>';
+      +'<div style="display:flex;flex-wrap:wrap;gap:6px">'+participants.map(n=>'<span class="badge" style="background:#7B6FD422;color:var(--accent);border:1px solid #7B6FD444">'+n+'</span>').join('')+'</div>';
     listaEl.appendChild(div);
   });
   if(!listaEl.children.length) listaEl.innerHTML = '<div style="color:var(--muted);text-align:center;padding:24px">Nadie ha marcado días de ayuno esta semana</div>';
@@ -4227,7 +4200,7 @@ function renderAnuncios(anuncios) {
       const count = usuarios.length;
       const miReaccion = CU && reacciones[CU.key] === emoji;
       const btn = document.createElement('button');
-      btn.style.cssText = 'border:1px solid '+(miReaccion?'var(--gold)':'var(--border)')+';background:'+(miReaccion?'#D9663A22':'var(--bg)')+';border-radius:99px;padding:4px 10px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:4px';
+      btn.style.cssText = 'border:1px solid '+(miReaccion?'var(--gold)':'var(--border)')+';background:'+(miReaccion?'#E8C96A22':'var(--bg)')+';border-radius:99px;padding:4px 10px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:4px';
       btn.innerHTML = emoji + (count?' <span style="font-size:11px;color:var(--muted)">'+count+'</span>':'');
       btn.addEventListener('click', async () => {
         if(!CU) return;
@@ -4388,8 +4361,8 @@ const msRender = () => {
     // Links
     if(cancion&&(cancion.linkLetra||cancion.linkAcordes||cancion.linkYoutube)){
       const linksDiv = document.createElement('div'); linksDiv.style.cssText='display:flex;gap:10px;justify-content:center;margin-bottom:20px';
-      if(cancion.linkLetra) linksDiv.innerHTML+='<a href="'+cancion.linkLetra+'" target="_blank" style="display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid #2F7D5B44;color:var(--accent);background:#2F7D5B11">📄 Letra</a>';
-      if(cancion.linkAcordes) linksDiv.innerHTML+='<a href="'+cancion.linkAcordes+'" target="_blank" style="display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid #D9663A44;color:var(--gold);background:#D9663A11">🎼 Acordes</a>';
+      if(cancion.linkLetra) linksDiv.innerHTML+='<a href="'+cancion.linkLetra+'" target="_blank" style="display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid #7B6FD444;color:var(--accent);background:#7B6FD411">📄 Letra</a>';
+      if(cancion.linkAcordes) linksDiv.innerHTML+='<a href="'+cancion.linkAcordes+'" target="_blank" style="display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid #E8C96A44;color:var(--gold);background:#E8C96A11">🎼 Acordes</a>';
       if(cancion.linkYoutube) linksDiv.innerHTML+='<a href="'+cancion.linkYoutube+'" target="_blank" style="display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid #FF000044;color:#FF4444;background:#FF000011">🎬 YouTube</a>';
       el.appendChild(linksDiv);
     }
@@ -4858,7 +4831,7 @@ const renderAsigRapida = () => {
       asignados.forEach(a=>{
         const bloq=(musicos.find(x=>x.id===a.id)?.fechasBloqueadas||[]).includes(ev.fecha);
         const chip=document.createElement('span');
-        chip.style.cssText='font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;'+(bloq?'background:#E06C7518;color:var(--danger);text-decoration:line-through;opacity:.7':'background:#2F7D5B22;color:var(--accent)');
+        chip.style.cssText='font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;'+(bloq?'background:#E06C7518;color:var(--danger);text-decoration:line-through;opacity:.7':'background:#7B6FD422;color:var(--accent)');
         chip.textContent=a.nombre+(bloq?' 🚫':'');
         chipsDiv.appendChild(chip);
       });
@@ -4918,10 +4891,10 @@ const renderMultiselectList = (q) => {
   filtered.forEach(m=>{
     const isSelected = multiselectState.selected.has(m.id);
     const row = document.createElement('div');
-    row.style.cssText = 'display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;border-bottom:1px solid var(--border);'+(isSelected?'background:#2F7D5B11':'');
+    row.style.cssText = 'display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;border-bottom:1px solid var(--border);'+(isSelected?'background:#7B6FD411':'');
     const avatarEl = m.fotoUrl
       ? '<div style="width:40px;height:40px;border-radius:50%;background:url('+m.fotoUrl+') center/cover;flex-shrink:0;border:2px solid '+(isSelected?'var(--accent)':'var(--border)')+'"></div>'
-      : '<div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#5FB08F);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">'+roleIcon(m.rol)+'</div>';
+      : '<div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#9590E0);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">'+roleIcon(m.rol)+'</div>';
     row.innerHTML = avatarEl
       +'<div style="flex:1"><div style="font-size:14px;font-weight:700">'+m.nombre+'</div>'
       +'<div style="font-size:11px;color:var(--muted);margin-top:2px">'+(m.roles||[m.rol]).join(' · ')+'</div></div>'
@@ -5212,10 +5185,10 @@ const renderPresididorList = (q='') => {
     lideres.forEach(m=>{
       const row=document.createElement('div');
       const isSel = $('ev-presididor').value === 'm_'+m.id;
-      row.style.cssText='display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;border-bottom:1px solid var(--border);'+(isSel?'background:#2F7D5B11':'');
+      row.style.cssText='display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;border-bottom:1px solid var(--border);'+(isSel?'background:#7B6FD411':'');
       const avatarHtml = m.fotoUrl
         ? '<div style="width:40px;height:40px;border-radius:50%;background:url('+m.fotoUrl+') center/cover;flex-shrink:0;border:2px solid '+(isSel?'var(--accent)':'var(--border)')+'"></div>'
-        : '<div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#5FB08F);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">'+roleIcon(m.rol)+'</div>';
+        : '<div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#9590E0);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">'+roleIcon(m.rol)+'</div>';
       row.innerHTML=avatarHtml
         +'<div style="flex:1"><div style="font-size:14px;font-weight:700">'+m.nombre+'</div>'
         +'<div style="font-size:11px;color:var(--muted);margin-top:2px">'+(m.roles||[m.rol]).join(' · ')+'</div></div>'
@@ -5235,7 +5208,7 @@ const renderPresididorList = (q='') => {
     cants.forEach(c=>{
       const row=document.createElement('div');
       const isSel = $('ev-presididor').value === 'c_'+c.id;
-      row.style.cssText='display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;border-bottom:1px solid var(--border);'+(isSel?'background:#2F7D5B11':'');
+      row.style.cssText='display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;border-bottom:1px solid var(--border);'+(isSel?'background:#7B6FD411':'');
       row.innerHTML='<div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#C4A24A);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">🎤</div>'
         +'<div style="flex:1"><div style="font-size:14px;font-weight:700">'+c.nombre+'</div>'
         +'<div style="font-size:11px;color:var(--muted);margin-top:2px">Cantante externo</div></div>'
@@ -5450,16 +5423,16 @@ window.showStatModal = (tipo) => {
       filtered.forEach((c,i)=>{
         const isLast = i===filtered.length-1;
         let badge = '';
-        if(c.nueva) badge='<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;background:#D9663A22;color:var(--gold)">🆕</span>';
+        if(c.nueva) badge='<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;background:#E8C96A22;color:var(--gold)">🆕</span>';
         else if(c.aprender) badge='<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;background:#7EC8A022;color:var(--success)">📚</span>';
         const btns = [
-          c.linkLetra ? '<a href="'+c.linkLetra+'" target="_blank" style="border:none;background:#2F7D5B22;color:var(--accent);border-radius:7px;padding:4px 8px;font-size:10px;font-weight:700;cursor:pointer;text-decoration:none">📄 Letra</a>' : '',
-          c.linkAcordes ? '<a href="'+c.linkAcordes+'" target="_blank" style="border:none;background:#2F7D5B22;color:var(--accent);border-radius:7px;padding:4px 8px;font-size:10px;font-weight:700;cursor:pointer;text-decoration:none">🎸 Acordes</a>' : '',
+          c.linkLetra ? '<a href="'+c.linkLetra+'" target="_blank" style="border:none;background:#7B6FD422;color:var(--accent);border-radius:7px;padding:4px 8px;font-size:10px;font-weight:700;cursor:pointer;text-decoration:none">📄 Letra</a>' : '',
+          c.linkAcordes ? '<a href="'+c.linkAcordes+'" target="_blank" style="border:none;background:#7B6FD422;color:var(--accent);border-radius:7px;padding:4px 8px;font-size:10px;font-weight:700;cursor:pointer;text-decoration:none">🎸 Acordes</a>' : '',
           c.linkYoutube ? '<a href="'+c.linkYoutube+'" target="_blank" style="border:none;background:#E06C7522;color:#E06C75;border-radius:7px;padding:4px 8px;font-size:10px;font-weight:700;cursor:pointer;text-decoration:none">▶️ YouTube</a>' : '',
         ].filter(Boolean).join(' ');
         html += '<div style="padding:10px 0;'+(isLast?'':'border-bottom:1px solid var(--border)')+'">'+
           '<div style="display:flex;align-items:center;gap:10px">'+
-          '<div style="width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#2F7D5B,#1F5C4A);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">🎵</div>'+
+          '<div style="width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#7B6FD4,#5A4FB0);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">🎵</div>'+
           '<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+c.titulo+'</div>'+
           '<div style="font-size:11px;color:var(--muted)">'+(c.artista||'')+(c.tono?' · '+c.tono:'')+'</div></div>'+
           badge+'</div>'+
@@ -5490,7 +5463,7 @@ window.showStatModal = (tipo) => {
         : '<div style="width:7px;height:7px;border-radius:50%;background:var(--border);flex-shrink:0"></div>';
       const avatarStat = m.fotoUrl
         ? '<div style="width:34px;height:34px;border-radius:50%;background:url('+m.fotoUrl+') center/cover;flex-shrink:0;cursor:pointer" onclick="openFotoLightbox(\''+m.fotoUrl+'\',\''+m.nombre+'\',\''+((m.roles||[m.rol]).join(', '))+'\')"></div>'
-        : '<div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#5FB08F);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">'+roleIcon(m.rol)+'</div>';
+        : '<div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#9590E0);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">'+roleIcon(m.rol)+'</div>';
       html += '<div style="display:flex;align-items:center;gap:10px;padding:10px 0;'+(isLast?'':'border-bottom:1px solid var(--border)')+'">'+
         avatarStat+
         '<div style="flex:1"><div style="font-size:13px;font-weight:700">'+m.nombre+'</div>'+
@@ -5559,7 +5532,7 @@ const setThemeUI = isLight => {
   const icon = isLight ? '☀️' : '🌙';
   if(themeBtn) themeBtn.textContent=icon;
   if(themeBtnSidebar) themeBtnSidebar.textContent=icon;
-  if(metaTheme) metaTheme.setAttribute('content', isLight ? '#F5EEE1' : '#17120E');
+  if(metaTheme) metaTheme.setAttribute('content', isLight ? '#F4F3FA' : '#07070D');
 };
 if(savedTheme!=='dark'){
   document.body.classList.add('light-theme');
